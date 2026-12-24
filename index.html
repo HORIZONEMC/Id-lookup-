@@ -1,63 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090711">
-  <meta name="description" content="ZENX Social Lookup — privacy-first, opt-in social profile directory.">
-  <title>ZENX Social Lookup</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar wrap">
-    <a class="brand" href="#" aria-label="ZENX home"><span class="brand-mark">Z</span><span>ZENX<span class="brand-sub">SOCIAL LOOKUP</span></span></a>
-    <span class="status"><i></i> PRIVACY-FIRST DIRECTORY</span>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow"><span></span> SOCIAL DISCOVERY, WITH CONSENT</div>
-      <h1>Find profiles.<br><span>Respect privacy.</span></h1>
-      <p class="hero-copy">A small, opt-in directory for people who choose to share their own social links. No hidden-account searches or private data extraction.</p>
-    </section>
-
-    <section class="panel search-panel">
-      <div class="section-heading"><div><p class="kicker">DIRECTORY SEARCH</p><h2>Look up a shared profile</h2></div><span class="panel-icon">⌕</span></div>
-      <form id="lookup-form">
-        <label for="lookup-phone">Phone number registered by its owner</label>
-        <div class="input-row"><span class="country-code">+91</span><input id="lookup-phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="10-digit number" required><button class="primary-btn" type="submit">Search <span>↗</span></button></div>
-        <p class="hint">Search checks only profiles voluntarily added to this demo directory.</p>
-      </form>
-      <div id="lookup-result" class="result-box" aria-live="polite"><div class="result-empty"><span class="empty-icon">◎</span><span>Search results will appear here.</span></div></div>
-    </section>
-
-    <section class="panel register-panel">
-      <div class="section-heading"><div><p class="kicker">VOLUNTARY LISTING</p><h2>Share your own profiles</h2></div><span class="panel-icon">＋</span></div>
-      <p class="muted">Add your own number and social links so people can find the links you chose to publish in this demo.</p>
-      <form id="register-form" class="register-form">
-        <label for="owner-phone">Your phone number</label>
-        <div class="input-row"><span class="country-code">+91</span><input id="owner-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Your 10-digit number" required></div>
-        <label for="instagram-url">Instagram profile URL <span class="optional">OPTIONAL</span></label>
-        <input id="instagram-url" type="url" placeholder="https://www.instagram.com/yourname">
-        <label for="facebook-url">Facebook profile URL <span class="optional">OPTIONAL</span></label>
-        <input id="facebook-url" type="url" placeholder="https://www.facebook.com/yourname">
-        <label class="consent"><input id="consent" type="checkbox" required><span>I confirm this is my number and these are my profiles. I agree to make these links discoverable in this demo directory.</span></label>
-        <button class="primary-btn full-btn" type="submit">Add my voluntary listing <span>↗</span></button>
-        <p id="register-message" class="form-message" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section class="stats-grid">
-      <div class="stat-card"><span class="stat-icon">⌁</span><strong id="profile-count">0</strong><span>Opt-in listings in this session</span></div>
-      <div class="stat-card"><span class="stat-icon">◈</span><strong>0</strong><span>External platform lookups</span></div>
-    </section>
-
-    <section class="privacy-note"><span class="shield">◇</span><div><strong>Your privacy matters</strong><p>This is a front-end prototype. Entries stay in this browser tab's memory and are cleared when the page is refreshed. It does not contact Instagram or Facebook, verify phone ownership, or reveal accounts created on those platforms. A production release needs secure OTP verification, server-side consent records, deletion controls and abuse protection.</p></div></section>
-  </main>
-  <footer class="wrap footer"><span>ZENX SOCIAL LOOKUP</span><span>BUILT WITH PRIVACY IN MIND</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090711">
+<meta name="description" content="ZENX Social Lookup — a privacy-first opt-in social profile directory.">
+<title>ZENX Social Lookup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar wrap"><a class="brand" href="#" aria-label="ZENX home"><span class="brand-mark">Z</span><span>ZENX<span class="brand-sub">SOCIAL LOOKUP</span></span></a><span class="status"><i></i> NO ACCOUNT REQUIRED</span></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow"><span></span> OPEN SEARCH · OWNER-CONSENT DIRECTORY</div><h1>Find shared profiles.<br><span>No signup needed.</span></h1><p class="hero-copy">Search the ZENX opt-in directory directly. No account or registration is needed to search. Results can show only links their owners chose to publish after verifying their phone number.</p></section>
+<section class="panel search-panel"><div class="section-heading"><div><p class="kicker">PUBLIC DIRECTORY</p><h2>Search a phone number</h2></div><span class="panel-icon">⌕</span></div>
+<form id="lookup-form"><label for="lookup-phone">Indian mobile number</label><div class="input-row"><span class="country-code">+91</span><input id="lookup-phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="10-digit number" required><button class="primary-btn" type="submit">Search <span>↗</span></button></div><p class="hint">No login required. Search checks only voluntarily published ZENX directory listings.</p></form>
+<div id="lookup-result" class="result-box" aria-live="polite"><div class="result-empty"><span class="empty-icon">◎</span><span>Enter a number to search the public directory.</span></div></div></section>
+<section class="panel"><div class="section-heading"><div><p class="kicker">HOW IT WORKS</p><h2>Simple, with privacy built in</h2></div><span class="panel-icon">◇</span></div>
+<div class="how-list"><div><strong>01</strong><span><b>Search freely</b><small>Visitors do not create accounts or sign in.</small></span></div><div><strong>02</strong><span><b>Owner consent only</b><small>Only the phone owner can publish links, after SMS verification and explicit consent.</small></span></div><div><strong>03</strong><span><b>Remove any time</b><small>Owners can request removal after verifying the same number.</small></span></div></div></section>
+<section class="stats-grid"><div class="stat-card"><span class="stat-icon">⌁</span><strong id="profile-count">—</strong><span>Public opt-in listings</span></div><div class="stat-card"><span class="stat-icon">◈</span><strong>0</strong><span>External platform lookups</span></div></section>
+<section class="privacy-note"><span class="shield">◇</span><div><strong>Clear privacy limits</strong><p>ZENX cannot tell how many Instagram or Facebook accounts were created with a number. It does not access Meta accounts, contacts, private data or hidden profiles. It only displays links deliberately published by verified owners in this directory. A search result count is never a count of accounts on Instagram or Facebook.</p></div></section>
+</main><footer class="wrap footer"><span>ZENX SOCIAL LOOKUP</span><span>BUILT WITH PRIVACY IN MIND</span></footer>
+<script src="config.js"></script><script src="script.js"></script></body></html>
