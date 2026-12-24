@@ -1,53 +1,29 @@
 (() => {
-  "use strict";
-  // Session-only prototype data. Nothing is sent to a server or persisted.
-  const listings = new Map();
-  const lookupForm = document.getElementById("lookup-form");
-  const registerForm = document.getElementById("register-form");
-  const result = document.getElementById("lookup-result");
-  const count = document.getElementById("profile-count");
-  const message = document.getElementById("register-message");
-  const cleanPhone = value => value.replace(/\D/g, "");
-  const validPhone = value => /^[6-9]\d{9}$/.test(value);
-  const validProfile = (value, host) => {
-    if (!value) return true;
-    try { const url = new URL(value); return url.protocol === "https:" && (url.hostname === host || url.hostname.endsWith("." + host)); }
-    catch { return false; }
-  };
-
-  lookupForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const phone = cleanPhone(document.getElementById("lookup-phone").value);
-    if (!validPhone(phone)) {
-      result.innerHTML = '<div class="result-empty">Enter a valid 10-digit Indian mobile number.</div>';
-      return;
-    }
-    const listing = listings.get(phone);
-    if (!listing) {
-      result.innerHTML = '<div class="result-empty"><span class="empty-icon">◎</span><span>No voluntarily shared listing found in this browser session.</span></div>';
-      return;
-    }
-    const links = [];
-    if (listing.instagram) links.push('<a class="profile-link" target="_blank" rel="noopener noreferrer" href="' + listing.instagram + '">◎ Instagram profile ↗</a>');
-    if (listing.facebook) links.push('<a class="profile-link" target="_blank" rel="noopener noreferrer" href="' + listing.facebook + '">f Facebook profile ↗</a>');
-    result.innerHTML = '<div class="result-card"><span class="result-title">1 opt-in directory listing found</span><div>' + links.join("") + '</div><span class="hint">These links were submitted by the number owner in this demo.</span></div>';
-  });
-
-  registerForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const phone = cleanPhone(document.getElementById("owner-phone").value);
-    const instagram = document.getElementById("instagram-url").value.trim();
-    const facebook = document.getElementById("facebook-url").value.trim();
-    const consent = document.getElementById("consent").checked;
-    if (!validPhone(phone)) { message.textContent = "Enter a valid 10-digit Indian mobile number."; return; }
-    if (!instagram && !facebook) { message.textContent = "Add at least one social profile link."; return; }
-    if (!validProfile(instagram, "instagram.com") || !validProfile(facebook, "facebook.com")) {
-      message.textContent = "Use a valid HTTPS Instagram or Facebook profile URL."; return;
-    }
-    if (!consent) { message.textContent = "Consent is required to publish your own links."; return; }
-    listings.set(phone, { instagram, facebook });
-    count.textContent = String(listings.size);
-    message.textContent = "Your opt-in listing was added for this browser session.";
-    registerForm.reset();
-  });
+"use strict";
+const API=(window.ZENX_API_BASE||"").replace(/\/$/,"");
+const $=id=>document.getElementById(id);
+const form=$("lookup-form"), result=$("lookup-result"), count=$("profile-count");
+const cleanPhone=v=>v.replace(/\D/g,"");
+const validPhone=v=>/^[6-9]\d{9}$/.test(v);
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const phone=cleanPhone($("lookup-phone").value);
+ if(!validPhone(phone)){result.textContent="Enter a valid 10-digit Indian mobile number.";return;}
+ if(!API){result.textContent="Directory API is not connected yet. Public search needs the backend deployment; no signup is required.";return;}
+ result.textContent="Searching the public directory…";
+ try{
+  const response=await fetch(API+"/api/lookup?phone="+encodeURIComponent(phone),{headers:{"Accept":"application/json"}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Search failed. Please try again.");
+  if(!data.found){result.textContent="No voluntarily published listing found.";return;}
+  const card=document.createElement("div");card.className="result-card";
+  const title=document.createElement("span");title.className="result-title";title.textContent="Verified owner-published links";card.append(title);
+  const links=document.createElement("div");
+  for(const [label,url] of [["Instagram",data.instagram],["Facebook",data.facebook]]){
+   if(!url)continue;const a=document.createElement("a");a.className="profile-link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" profile ↗";links.append(a);
+  }
+  card.append(links);const note=document.createElement("span");note.className="hint";note.textContent="Shared voluntarily by the verified number owner.";card.append(note);result.replaceChildren(card);
+ }catch(err){result.textContent=err.message;}
+});
+if(API)fetch(API+"/api/stats").then(r=>r.ok?r.json():Promise.reject()).then(d=>count.textContent=String(d.listings??0)).catch(()=>count.textContent="—");
 })();
