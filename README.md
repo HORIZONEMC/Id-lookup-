@@ -1,16 +1,15 @@
 # ZENX Social Lookup
 
-A privacy-first, opt-in social profile directory prototype.
+A mobile-first, privacy-first opt-in social profile directory.
 
-## Current prototype
-- Responsive black-and-purple interface.
-- People can add their own Instagram/Facebook profile links with an explicit consent checkbox.
-- Lookup returns only entries voluntarily added during the current browser session.
-- The directory count reflects only these session entries.
-- No Instagram/Facebook account discovery API, hidden-account lookup, scraping, or private-data extraction.
+## Public user experience
+- **No signup, login or account creation is required to search.**
+- Search returns only social links deliberately published by the verified owner of that phone number.
+- Publishing or removing a listing must require SMS ownership verification and explicit consent; it is not an account-registration system.
+- No Instagram/Facebook account enumeration, scraping, hidden-account lookup or private-data extraction.
 
-## Run
-Open `index.html` in a browser, or enable GitHub Pages for the repository (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+## Frontend
+Open `index.html` or publish the repository with GitHub Pages. Set `window.ZENX_API_BASE` in `config.js` to the deployed API URL. Until the API is deployed, the page is a frontend shell and cannot return persistent directory results.
 
-## Important limitations
-This is a front-end demonstration only. Entries are held in memory and disappear when the page reloads. It does not verify phone ownership or contact Meta platforms. Before production, add a secure backend, OTP verification, rate limiting, abuse reporting, data deletion, and a documented consent/retention policy. Never claim that the displayed count is the number of Instagram or Facebook accounts created with a phone number.
+## Privacy and limitations
+The count is only the number of listings in this ZENX directory. It is never the number of Instagram/Facebook accounts created with a phone number. Do not collect or publish another person's number or profile links. A production backend must use OTP verification, keyed phone hashes, rate limits, deletion controls, abuse monitoring and a clear privacy notice. Never store phone numbers in public frontend code or claim that ZENX can reveal accounts on external platforms.
